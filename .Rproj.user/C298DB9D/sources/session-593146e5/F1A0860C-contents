@@ -1,0 +1,24 @@
+
+
+library(DHARMa)
+
+modelo_poisson<- glm(richness ~ temp_min_frio + prec_mes_seco + ph_suelo +..., 
+                     data = nombre_matriz, family = poisson(link = "log"))
+
+# Validar con DHARMa 
+residuos_cover <- simulateResiduals(fittedModel = modelo_poisson)
+plot(residuos_cover) #Si sale algo en rojo, habrá que reajustar el modelo
+
+# Ver resultados modelo
+structure(modelo_poisson)
+
+# Instalar si no lo tienes: install.packages("sjPlot")
+library(sjPlot)
+
+# Representar los resultados del modelo, Suponiendo que tu modelo se llama "mi_glm"
+plot_model(mi_glm, 
+           type = "est",                # Muestra los coeficientes/estimaciones
+           show.values = TRUE,          # Muestra el valor numérico en el gráfico
+           value.offset = .3,           # Ajusta la posición del texto
+           vline.color = "red",         # Línea de referencia (0 o 1)
+           sort.est = TRUE)             # Ordena las variables de mayor a menor efecto
